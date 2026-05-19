@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | MusicConnect</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="static/style/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="static/img/logo.png" alt="MusicConnect" height="30" class="d-inline-block align-top">
+                MusicConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="create-event.html">Create Event</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="booking-history.html">My Bookings</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking History Section -->
+    <section class="py-5">
+        <div class="container">
+            <h1 class="mb-5">My Bookings</h1>
+            
+            <ul class="nav nav-tabs mb-4" id="bookingTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="upcoming-tab" data-bs-toggle="tab" data-bs-target="#upcoming" type="button" role="tab">Upcoming</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="past-tab" data-bs-toggle="tab" data-bs-target="#past" type="button" role="tab">Past</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="cancelled-tab" data-bs-toggle="tab" data-bs-target="#cancelled" type="button" role="tab">Cancelled</button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="bookingTabsContent">
+                <!-- Upcoming Bookings -->
+                <div class="tab-pane fade show active" id="upcoming" role="tabpanel">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <img src="static/img/concert1.jpg" class="img-fluid rounded" alt="Summer Rock Festival">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="card-title">Summer Rock Festival</h5>
+                                    <p class="card-text"><i class="bi bi-calendar"></i> June 15, 2025</p>
+                                    <p class="card-text"><i class="bi bi-geo-alt"></i> Central Park, New York</p>
+                                    <p class="card-text"><i class="bi bi-ticket-perforated"></i> General Admission (x2)</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booking ID:</span>
+                                        <span class="fw-bold">MC-2025-00125</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booked on:</span>
+                                        <span>May 10, 2025</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Total:</span>
+                                        <span class="fw-bold">$198.00</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary btn-sm">View Tickets</button>
+                                        <button class="btn btn-outline-danger btn-sm">Cancel Booking</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <img src="static/img/concert3.jpg" class="img-fluid rounded" alt="Symphony Orchestra">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="card-title">Symphony Orchestra</h5>
+                                    <p class="card-text"><i class="bi bi-calendar"></i> July 8, 2025</p>
+                                    <p class="card-text"><i class="bi bi-geo-alt"></i> Carnegie Hall</p>
+                                    <p class="card-text"><i class="bi bi-ticket-perforated"></i> Premium Seating (x1)</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booking ID:</span>
+                                        <span class="fw-bold">MC-2025-00147</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booked on:</span>
+                                        <span>June 1, 2025</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Total:</span>
+                                        <span class="fw-bold">$120.00</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary btn-sm">View Tickets</button>
+                                        <button class="btn btn-outline-danger btn-sm">Cancel Booking</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Past Bookings -->
+                <div class="tab-pane fade" id="past" role="tabpanel">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <img src="static/img/concert2.jpg" class="img-fluid rounded" alt="Smooth Jazz Night">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="card-title">Smooth Jazz Night</h5>
+                                    <p class="card-text"><i class="bi bi-calendar"></i> May 20, 2025</p>
+                                    <p class="card-text"><i class="bi bi-geo-alt"></i> Blue Note Jazz Club</p>
+                                    <p class="card-text"><i class="bi bi-ticket-perforated"></i> VIP Table (x2)</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="me-2">
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star-fill text-warning"></i>
+                                            <i class="bi bi-star text-warning"></i>
+                                        </div>
+                                        <span class="small">You rated this event</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booking ID:</span>
+                                        <span class="fw-bold">MC-2025-00098</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booked on:</span>
+                                        <span>April 15, 2025</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Total:</span>
+                                        <span class="fw-bold">$250.00</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary btn-sm">View Details</button>
+                                        <button class="btn btn-outline-secondary btn-sm">Write a Review</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cancelled Bookings -->
+                <div class="tab-pane fade" id="cancelled" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-2">
+                                    <img src="static/img/concert1.jpg" class="img-fluid rounded" alt="Rock Concert">
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="card-title">Rock Concert</h5>
+                                    <p class="card-text"><i class="bi bi-calendar"></i> April 10, 2025</p>
+                                    <p class="card-text"><i class="bi bi-geo-alt"></i> Madison Square Garden</p>
+                                    <p class="card-text"><i class="bi bi-ticket-perforated"></i> General Admission (x1)</p>
+                                    <p class="text-danger"><i class="bi bi-exclamation-triangle"></i> Cancelled on April 5, 2025</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booking ID:</span>
+                                        <span class="fw-bold">MC-2025-00076</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span>Booked on:</span>
+                                        <span>March 20, 2025</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span>Refund:</span>
+                                        <span class="fw-bold">$75.00 (processed)</span>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-primary btn-sm">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>About MusicConnect</h5>
+                    <p>Your premier destination for discovering and booking music events worldwide.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="create-event.html" class="text-white">Create Event</a></li>
+                        <li><a href="booking-history.html" class="text-white">My Bookings</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <address>
+                        <i class="bi bi-envelope"></i> info@musicconnect.com<br>
+                        <i class="bi bi-phone"></i> (123) 456-7890
+                    </address>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 MusicConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</body>
+</html>

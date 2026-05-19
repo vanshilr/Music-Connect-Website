@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Event | MusicConnect</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="static/style/custom.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="static/img/logo.png" alt="MusicConnect" height="30" class="d-inline-block align-top">
+                MusicConnect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="create-event.html">Create Event</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="booking-history.html">My Bookings</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Event Creation Form -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h3 class="mb-0">Create New Event</h3>
+                        </div>
+                        <div class="card-body">
+                            <form>
+                                <div class="mb-3">
+                                    <label for="eventTitle" class="form-label">Event Title</label>
+                                    <input type="text" class="form-control" id="eventTitle" placeholder="e.g., Summer Rock Festival" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="eventDescription" class="form-label">Event Description</label>
+                                    <textarea class="form-control" id="eventDescription" rows="5" required></textarea>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventDate" class="form-label">Date</label>
+                                        <input type="date" class="form-control" id="eventDate" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="startTime" class="form-label">Start Time</label>
+                                        <input type="time" class="form-control" id="startTime" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="endTime" class="form-label">End Time</label>
+                                        <input type="time" class="form-control" id="endTime" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventCategory" class="form-label">Category</label>
+                                        <select class="form-select" id="eventCategory" required>
+                                            <option selected disabled value="">Select category</option>
+                                            <option value="rock">Rock</option>
+                                            <option value="jazz">Jazz</option>
+                                            <option value="pop">Pop</option>
+                                            <option value="classical">Classical</option>
+                                            <option value="electronic">Electronic</option>
+                                            <option value="hiphop">Hip Hop</option>
+                                            <option value="country">Country</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="eventVenue" class="form-label">Venue</label>
+                                        <select class="form-select" id="eventVenue" required>
+                                            <option selected disabled value="">Select venue</option>
+                                            <option value="central-park">Central Park, New York</option>
+                                            <option value="msg">Madison Square Garden</option>
+                                            <option value="blue-note">Blue Note Jazz Club</option>
+                                            <option value="carnegie">Carnegie Hall</option>
+                                            <option value="other">Other (specify below)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3" id="otherVenueContainer" style="display: none;">
+                                    <label for="otherVenue" class="form-label">Venue Name and Address</label>
+                                    <input type="text" class="form-control" id="otherVenue">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="eventImage" class="form-label">Event Image</label>
+                                    <input type="file" class="form-control" id="eventImage" accept="image/*">
+                                    <div class="form-text">Upload a high-quality image that represents your event (JPEG or PNG, max 5MB)</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Ticket Information</label>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div id="ticketTypesContainer">
+                                                <div class="ticket-type mb-3">
+                                                    <div class="row">
+                                                        <div class="col-md-5">
+                                                            <input type="text" class="form-control" placeholder="Ticket Type (e.g., General Admission)" required>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <input type="number" class="form-control" placeholder="Price" min="0" step="0.01" required>
+                                                        </div>
+                                                        <div class="col-md-3">
+                                                            <input type="number" class="form-control" placeholder="Quantity" min="1" required>
+                                                        </div>
+                                                        <div class="col-md-1">
+                                                            <button type="button" class="btn btn-danger btn-sm w-100" onclick="removeTicketType(this)">×</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button type="button" class="btn btn-secondary btn-sm mt-2" onclick="addTicketType()">+ Add Another Ticket Type</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="eventArtists" class="form-label">Artists/Performers</label>
+                                    <textarea class="form-control" id="eventArtists" rows="3" placeholder="List the artists or performers, one per line"></textarea>
+                                </div>
+                                
+                                <div class="mb-3 form-check">
+                                    <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                                    <label class="form-check-label" for="termsCheck">I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a></label>
+                                </div>
+                                
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                    <button type="button" class="btn btn-secondary me-md-2">Preview</button>
+                                    <button type="submit" class="btn btn-primary">Create Event</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Event Creation Agreement</h6>
+                    <p>By creating an event on MusicConnect, you agree to the following terms:</p>
+                    <ol>
+                        <li>You are responsible for the accuracy of all event information provided.</li>
+                        <li>MusicConnect reserves the right to review and remove any events that violate our content policies.</li>
+                        <li>You must provide refunds according to our refund policy if the event is canceled.</li>
+                        <li>All ticket sales are subject to MusicConnect's service fees.</li>
+                        <li>You agree to respond to attendee inquiries in a timely manner.</li>
+                    </ol>
+                    <p>For the complete terms of service, please visit our website.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>About MusicConnect</h5>
+                    <p>Your premier destination for discovering and booking music events worldwide.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="create-event.html" class="text-white">Create Event</a></li>
+                        <li><a href="booking-history.html" class="text-white">My Bookings</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact</h5>
+                    <address>
+                        <i class="bi bi-envelope"></i> info@musicconnect.com<br>
+                        <i class="bi bi-phone"></i> (123) 456-7890
+                    </address>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">&copy; 2025 MusicConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Custom Script -->
+    <script>
+        // Show/hide other venue field based on selection
+        document.getElementById('eventVenue').addEventListener('change', function() {
+            const otherVenueContainer = document.getElementById('otherVenueContainer');
+            otherVenueContainer.style.display = this.value === 'other' ? 'block' : 'none';
+        });
+        
+        // Add new ticket type
+        function addTicketType() {
+            const container = document.getElementById('ticketTypesContainer');
+            const newTicketType = document.createElement('div');
+            newTicketType.className = 'ticket-type mb-3';
+            newTicketType.innerHTML = `
+                <div class="row">
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" placeholder="Ticket Type (e.g., General Admission)" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control" placeholder="Price" min="0" step="0.01" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" class="form-control" placeholder="Quantity" min="1" required>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="button" class="btn btn-danger btn-sm w-100" onclick="removeTicketType(this)">×</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(newTicketType);
+        }
+        
+        // Remove ticket type
+        function removeTicketType(button) {
+            const ticketType = button.closest('.ticket-type');
+            ticketType.remove();
+        }
+        
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Event created successfully! It will be reviewed before going live.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
